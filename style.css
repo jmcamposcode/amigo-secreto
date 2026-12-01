@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 50% 25%,#375940,#142c22 80%);color:#fff9e9;font-family:Georgia,serif;overscroll-behavior:none}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #f5d781;outline-offset:-3px}
+[hidden]{display:none!important}
+.wrap{height:100vh;height:100dvh;width:100%;display:grid;place-items:center;position:relative;padding:0;isolation:isolate}
+.book{width:min(100vw,calc(100vh * 400 / 650));width:min(100vw,calc(100dvh * 400 / 650));aspect-ratio:400/650;position:relative;overflow:hidden;background:#f6e5c5;box-shadow:0 12px 45px #0006;border-radius:3px;touch-action:none;user-select:none;-webkit-user-select:none;isolation:isolate;container-type:inline-size}
+.page,.flip{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.page{z-index:1;display:block}
+.flip{z-index:4;display:none}
+.book.turning .page{visibility:hidden}
+.book.turning .flip{display:block}
+.book.turning .corner{visibility:hidden}
+.corner{position:absolute;z-index:5;bottom:0;width:max(48px,14%);height:max(48px,9%);border:0;padding:0;background:transparent;color:#4b321e;touch-action:none}
+.corner span{position:absolute;bottom:0;display:grid;place-items:end center;width:clamp(34px,12cqw,48px);height:clamp(34px,12cqw,48px);background:#fff4df;color:#4b321e;font-size:clamp(7px,1.9cqw,10px);letter-spacing:.01em;line-height:1.05;text-align:center;border:1px solid #b99b6a;box-shadow:none}
+.next{right:0}.back{left:0}
+.next span{right:0;border-radius:100% 0 0 0;border-right:0;border-bottom:0;padding:0 1px 5px 9px}
+.back span{left:0;border-radius:0 100% 0 0;border-left:0;border-bottom:0;padding:0 8px 7px 0}
+.next.cover span{opacity:0}
+.music{position:fixed;z-index:7;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:36px;height:36px;border-radius:50%;border:1px solid #e5cb90;background:#163b2deb;color:#f7e0a5;font-size:20px;display:grid;place-items:center;padding:0;box-shadow:0 2px 7px #0004}
+.music[aria-pressed=true]{color:#fff;background:#65412b}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
